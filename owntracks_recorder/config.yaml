@@ -1,0 +1,30 @@
+name: OwnTracks Recorder
+version: "0.1.0"
+slug: owntracks_recorder
+description: Authenticated OwnTracks HTTP bridge to OwnTracks Recorder and Mosquitto, per-user topics
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+ports:
+  8084/tcp: 8084
+ports_description:
+  8084/tcp: Authenticated OwnTracks HTTP /pub endpoint (reached via Cloudflared)
+options:
+  mqtt_host: core-mosquitto
+  mqtt_port: 1883
+  mqtt_user: owntracks_bridge
+  mqtt_password: ""
+  users:
+    - username: jeff
+      password: ""
+schema:
+  mqtt_host: str
+  mqtt_port: port
+  mqtt_user: str
+  mqtt_password: password
+  users:
+    - username: str
+      password: password
