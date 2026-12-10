@@ -151,7 +151,11 @@ class BridgeHandler(BaseHTTPRequestHandler):
                 body,
             )
         except Exception as err:
+            # Non-2xx tells OwnTracks to keep the point queued and retry.
+            # A 200 here would drop it from the phone while HA never receives it.
             self.log_error("MQTT publish failed for %s: %s", topic, err)
+            self.send_error(502, "MQTT publish failed")
+            return
 
         self.send_response(resp_code)
         self.send_header("Content-Type", "application/json")

@@ -1,5 +1,5 @@
 name: OwnTracks Recorder
-version: "0.1.1"
+version: "0.1.2"
 slug: owntracks_recorder
 description: Authenticated OwnTracks HTTP bridge to OwnTracks Recorder and Mosquitto, per-user topics
 arch:
