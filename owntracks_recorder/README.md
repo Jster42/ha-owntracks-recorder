@@ -1,6 +1,6 @@
 # OwnTracks Recorder
 
-Authenticated OwnTracks HTTP `/pub` bridge forwarding to a loopback-only OwnTracks Recorder (`127.0.0.1:8083`) and publishing to Mosquitto on `owntracks/<user>/<device>`.
+Authenticated OwnTracks HTTP `/pub` bridge forwarding to OwnTracks Recorder (`0.0.0.0:8083` inside the container, unpublished on LAN so HA Core can query it on Supervisor's private network) and publishing to Mosquitto on `owntracks/<user>/<device>`.
 
 ## Configuration
 
